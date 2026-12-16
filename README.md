@@ -17,7 +17,7 @@ You don't have to do all of it: this is a menu ranked by value, not a to-do list
 
 **[Open the searchable page](https://aeiouvcode.github.io/how-to-live-better/)** · [Contents](#contents) · [Glossary](#reading-the-numbers-glossary) · [Verification records (Chinese)](https://github.com/eternity4719/HowToLiveBetter/tree/main/docs/%E6%A0%B8%E5%AE%9E%E8%AE%B0%E5%BD%95) · [Is marriage worth it (long-form)](docs/is-marriage-worth-it.md) · [Home emergency kit list (long-form)](docs/home-emergency-kit-list.md) · [Should you stop for a stranger in trouble (long-form)](docs/should-you-stop-for-a-stranger.md) · [Licenses for running a platform (long-form)](docs/licenses-for-running-a-platform.md) · [Body clock and night shifts (long-form)](docs/body-clock-and-night-shifts.md)
 
-**This is the English translation of [高性价比人生指南](https://github.com/eternity4719/HowToLiveBetter) by [eternity4719](https://github.com/eternity4719), released under the Unlicense (public domain), as is this translation.** Chapters on Chinese law, benefits and services stay China-specific on purpose: the statutes, hotlines, agencies and amounts are China's, translated but not localized away. Where the original author marked an item unverified (TODO), the mark is kept.
+**This is the English translation of [高性价比人生指南](https://github.com/eternity4719/HowToLiveBetter) by [eternity4719](https://github.com/eternity4719).** This translation is based on the September 2026 source published under the [Unlicense](https://github.com/eternity4719/HowToLiveBetter/blob/433c6e3faa98f0a71e00d1b2418f22a291db9823/LICENSE) and retains its own [Unlicense](LICENSE). On September 29, [upstream changed](https://github.com/eternity4719/HowToLiveBetter/commit/95611f7013ae0338e32880f0f2aeea7b264e7457) to CC BY 4.0 for its text and MIT for its code. Chapters on Chinese law, benefits and services stay China-specific on purpose: the statutes, hotlines, agencies and amounts are China's, translated but not localized away. Where the original author marked an item unverified (TODO), the mark is kept.
 
 </div>
 
@@ -241,8 +241,11 @@ The text is split into 33 files under [book/](book/) - follow the chapter names 
 
 ## Original project
 
-Translated from [eternity4719/HowToLiveBetter](https://github.com/eternity4719/HowToLiveBetter) (Chinese, Unlicense). The original's audit trail (引用对照 and 核实记录) lives there. The original also ships EPUB/PDF/offline-HTML builds and a Chinese AI skill; this translation keeps the web reading experience.
+Translated from [eternity4719/HowToLiveBetter](https://github.com/eternity4719/HowToLiveBetter) (September 2026 Chinese edition; see license history above). The original's audit trail (引用对照 and 核实记录) lives there. The original also ships EPUB/PDF/offline-HTML builds and a Chinese AI skill; this translation keeps the web reading experience.
+
+<!-- Original author’s ad held pending the keep-or-remove decision.
 
 ## Ad (from the original author)
 
 <a href="https://4.mcyyy.com"><img src="ads/mcyyy.webp" alt="Eternal World Minecraft server, game address 1.mcyyy.com" width="820"></a>
+-->
