@@ -37,6 +37,9 @@
   --divider:#e2e2e3; --gutter:#e2e2e3;
   --t1:rgba(60,60,67,1); --t2:rgba(60,60,67,.86); --t3:#3c3c43;--t3-line:rgba(60,60,67,.56);
   --brand-1:#3451b2; --brand-2:#3a5ccc; --brand-3:#5672cd; --brand-soft:rgba(100,108,255,.14);
+  /* text on the soft tinted grounds, each measured on its own ground */
+  --ink-brand:#2c4495; --ink-green:#115738; --ink-gray:#494d51; --ink-red:#8b1d20; --ink-yellow:#6f4424;
+  --ink-on-soft:#393940;
   --green-1:#18794e; --green-soft:rgba(16,185,129,.14);
   --yellow-1:#915930; --yellow-soft:rgba(234,179,8,.14);
   --red-1:#b8272c; --red-soft:rgba(244,63,94,.14);
@@ -53,6 +56,8 @@ html.dark{
   --divider:#2e2e32; --gutter:#000000;
   --t1:rgba(255,255,245,.86); --t2:rgba(235,235,245,.86); --t3:rgb(200,200,210);--t3-line:rgba(235,235,245,.38);
   --brand-1:#a8b1ff; --brand-2:#5c73e7; --brand-3:#3e63dd; --brand-soft:rgba(100,108,255,.16);
+  --ink-brand:#afb7ff; --ink-green:#51db98; --ink-gray:#c0c3c7; --ink-red:#f9a3ae; --ink-yellow:#fbbf67;
+  --ink-on-soft:#e1e2dd;
   --green-1:#3dd68c; --green-soft:rgba(16,185,129,.16);
   --yellow-1:#f9b44e; --yellow-soft:rgba(234,179,8,.16);
   --red-1:#f66f81; --red-soft:rgba(244,63,94,.16);
@@ -70,7 +75,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 :focus-visible{outline:2px solid var(--brand-1);outline-offset:2px;border-radius:4px}
 mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
 /* In-body "entry X" cross-references: one click shows the entry in place, no scrolling to find it */
-.xref{color:var(--brand-1);cursor:pointer;border-bottom:1px dashed currentColor}
+.xref{color:var(--ink-brand);cursor:pointer;border-bottom:1px dashed currentColor}
 .xref:hover{color:var(--brand-2);border-bottom-style:solid}
 #xref-pop{position:absolute;z-index:60;width:min(430px,calc(100vw - 28px));background:var(--bg-elv);border:1px solid var(--divider);border-radius:10px;box-shadow:var(--shadow);padding:11px 13px;font-size:13.5px;line-height:1.75}
 #xref-pop .xp-h{display:flex;align-items:flex-start;gap:8px;margin-bottom:7px}
@@ -97,7 +102,7 @@ mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
 .nav-in{height:100%;display:flex;align-items:center;gap:16px;padding:0 24px}
 .title{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;color:var(--t1);white-space:nowrap}
 .title:hover{text-decoration:none;color:var(--t1)}
-.logo{width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,var(--brand-3),var(--brand-1));display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700}
+.logo{width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,var(--brand-3),var(--brand-1));display:grid;place-items:center;color:#fff;/* literal-ok: white on the brand gradient, same in both themes */font-size:12px;font-weight:700}
 .logo svg{width:15px;height:15px}
 .search{flex:1;max-width:520px;margin-left:auto;position:relative}
 .search input{width:100%;height:40px;padding:0 44px 0 40px;border-radius:8px;border:1px solid transparent;background:var(--bg-alt);color:var(--t1);font:inherit;font-size:14px;transition:border-color .25s,background .25s}
@@ -172,17 +177,17 @@ html.dark .switch .sun{display:none} html.dark .switch .moon{display:block}
 .card:hover .anchor,.anchor:focus-visible{opacity:1}
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
 .badge{display:inline-block;border-radius:10px;padding:0 10px;line-height:20px;font-size:12px;font-weight:600;white-space:nowrap;transform:translateY(0)}
-.badge.tip{background:var(--brand-soft);color:var(--brand-1)}
-.badge.A{background:var(--green-soft);color:var(--green-1)}
-.badge.B{background:var(--yellow-soft);color:var(--yellow-1)}
-.badge.C{background:var(--gray-soft);color:var(--gray-1)}
-.badge.danger{background:var(--red-soft);color:var(--red-1)}
-.badge.warn{background:var(--yellow-soft);color:var(--yellow-1)}
-.badge.plain{background:var(--gray-soft);color:var(--t2);font-weight:500}
-.badge.r3{background:var(--brand-soft);color:var(--brand-1)}
-.badge.r2{background:var(--green-soft);color:var(--green-1)}
-.badge.r1{background:var(--gray-soft);color:var(--gray-1)}
-.human{margin:0 0 14px;padding:10px 14px;border-left:2px solid var(--brand-1);background:var(--brand-soft);border-radius:0 6px 6px 0;font-size:15px;line-height:1.75;color:var(--t1);overflow-wrap:anywhere}
+.badge.tip{background:var(--brand-soft);color:var(--ink-brand)}
+.badge.A{background:var(--green-soft);color:var(--ink-green)}
+.badge.B{background:var(--yellow-soft);color:var(--ink-yellow)}
+.badge.C{background:var(--gray-soft);color:var(--ink-gray)}
+.badge.danger{background:var(--red-soft);color:var(--ink-red)}
+.badge.warn{background:var(--yellow-soft);color:var(--ink-yellow)}
+.badge.plain{background:var(--gray-soft);color:var(--t1);font-weight:500}
+.badge.r3{background:var(--brand-soft);color:var(--ink-brand)}
+.badge.r2{background:var(--green-soft);color:var(--ink-green)}
+.badge.r1{background:var(--gray-soft);color:var(--ink-gray)}
+.human{margin:0 0 14px;padding:10px 14px;border-left:2px solid var(--brand-1);background:var(--brand-soft);border-radius:0 6px 6px 0;font-size:15px;line-height:1.75;color:var(--ink-on-soft);overflow-wrap:anywhere}
 .rows{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px;line-height:1.75}
 .rows .k{color:var(--t3);font-weight:500;font-size:13px;line-height:1.75;padding-top:1px}
 .rows .v{color:var(--t1);min-width:0;overflow-wrap:anywhere}
@@ -208,7 +213,7 @@ abbr.term:hover{border-bottom-color:var(--brand-1);color:var(--brand-1)}
 .pop{position:absolute;z-index:40;background:var(--bg-elv);border:1px solid var(--divider);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding:10px 12px;font-size:13px;line-height:1.6;color:var(--t2)}
 .pop b{display:block;color:var(--t1);font-weight:600;margin-bottom:2px}
 /* Long-form modal: clicking "Long read" opens it in place instead of jumping to GitHub, with a clickable chapter menu on the left */
-#doc-mask{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:24px}
+#doc-mask{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45);/* literal-ok: modal scrim, not a themed surface */display:flex;align-items:center;justify-content:center;padding:24px}
 #doc-mask[hidden]{display:none}
 #doc-modal{background:var(--bg);border:1px solid var(--divider);border-radius:12px;box-shadow:var(--shadow);width:min(1000px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden}
 .dm-h{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--divider);flex:none}
@@ -273,7 +278,7 @@ abbr.term:hover{border-bottom-color:var(--brand-1);color:var(--brand-1)}
   .menu-btn{display:grid}
   .sidebar{transform:translateX(-100%);transition:transform .25s;box-shadow:none;padding:24px 24px 96px;width:min(var(--side-w),86vw)}
   .sidebar.open{transform:none;box-shadow:0 8px 24px rgba(0,0,0,.2)}
-  .backdrop{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:15;opacity:0;pointer-events:none;transition:opacity .25s}
+  .backdrop{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);/* literal-ok: scrim, not a themed surface */z-index:15;opacity:0;pointer-events:none;transition:opacity .25s}
   .backdrop.on{opacity:1;pointer-events:auto}
   .content{padding:calc(var(--nav-h) + 24px) 20px 96px}
   .doc-head h1{font-size:26px;line-height:34px}
@@ -288,10 +293,6 @@ abbr.term:hover{border-bottom-color:var(--brand-1);color:var(--brand-1)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .badge{font-size:13px;line-height:22px}
-html:not(.dark) .badge.tip{color:#2e489e}
-html:not(.dark) .badge.A{color:#125c3b}
-html:not(.dark) .badge.B{color:#764827}
-html:not(.dark) .badge.C{color:#4e5156}
 .urlw{display:inline}
 .urld{display:inline-block;margin-left:.25em;vertical-align:baseline}
 .urld>summary{display:inline-block;font-size:13px;line-height:inherit;color:var(--t1);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
@@ -471,7 +472,7 @@ const PERF = (function(){
   const off = { on:false, log(){}, mark(){} };
   if (!/[?&]perf=1/.test(location.search)) return off;
   const box = document.createElement('div');
-  box.style.cssText = 'position:fixed;right:10px;bottom:10px;z-index:99;width:300px;max-height:50vh;overflow:auto;background:rgba(0,0,0,.85);color:#8fe;font:12px/1.5 ui-monospace,Consolas,monospace;padding:8px 10px;border-radius:8px;white-space:pre-wrap;pointer-events:auto';
+  box.style.cssText = 'position:fixed;right:10px;bottom:10px;z-index:99;width:300px;max-height:50vh;overflow:auto;background:rgba(0,0,0,.85);/* literal-ok: debug overlay, not product UI */color:#8fe;/* literal-ok: debug overlay, not product UI */font:12px/1.5 ui-monospace,Consolas,monospace;padding:8px 10px;border-radius:8px;white-space:pre-wrap;pointer-events:auto';
   const rows = [];
   const put = (s) => { rows.unshift(s); if (rows.length > 60) rows.pop(); box.textContent = rows.join('\n'); };
   const api = {
