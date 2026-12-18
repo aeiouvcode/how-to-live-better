@@ -292,6 +292,11 @@ html:not(.dark) .badge.tip{color:#2e489e}
 html:not(.dark) .badge.A{color:#125c3b}
 html:not(.dark) .badge.B{color:#764827}
 html:not(.dark) .badge.C{color:#4e5156}
+.urlw{display:inline}
+.urld{display:inline-block;margin-left:.25em;vertical-align:baseline}
+.urld>summary{display:inline;font-size:13px;line-height:inherit;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.urld>code{display:block;font-size:13px;line-height:1.45;word-break:break-all;padding:4px 0 4px 10px;color:var(--ink)}
+.urld[open]>summary{margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -615,6 +620,19 @@ function mkLink(href, text){
   const a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = text;
   return a;
 }
+function domainOf(href){
+  try { return new URL(href).hostname.replace(/^www\./, ''); } catch (e) { return href; }
+}
+function disclose(a, href){
+  const wrap = document.createElement('span'); wrap.className = 'urlw';
+  const d = document.createElement('details'); d.className = 'urld';
+  const s = document.createElement('summary'); s.textContent = 'URL';
+  s.setAttribute('aria-label', 'Show the full web address');
+  const c = document.createElement('code'); c.textContent = href;
+  d.appendChild(s); d.appendChild(c);
+  wrap.appendChild(a); wrap.appendChild(d);
+  return wrap;
+}
 function renderText(el, text, terms, withTerms = true, urlsLast = false){
   el.textContent = '';
   const held = [];                       // urlsLast: links that own a whole line are held to the end, so trailing text isn't orphaned
@@ -635,9 +653,10 @@ function renderText(el, text, terms, withTerms = true, urlsLast = false){
     }
     if (m[3]){
       const [u, tail] = trimUrl(m[3]);
-      const a = mkLink(u, u.replace(/^https?:\/\//, '').replace(/\/$/, ''));
+      const a = mkLink(u, domainOf(u));
       a.className = 'url';
-      if (urlsLast){ held.push(a); justHeld = true; } else el.appendChild(a);
+      const node = disclose(a, u);
+      if (urlsLast){ held.push(node); justHeld = true; } else el.appendChild(node);
       pushText(tail);
       continue;
     }
